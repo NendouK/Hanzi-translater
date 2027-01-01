@@ -24,6 +24,7 @@ for (const lang of ['eng', 'chi_sim']) {
 }
 
 export default defineConfig({
+  base: '/Hanzi-translater/',
   server: { host: 'localhost', port: 5173, strictPort: true },
   preview: { host: 'localhost', port: 4173, strictPort: true },
   plugins: [localTranslationPlugin(), {
