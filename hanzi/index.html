@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070d19">
+    <title>Hanzi · English ↔ 简体中文</title>
+    <link rel="icon" type="image/svg+xml" href="/mark.svg">
+  </head>
+  <body>
+    <div id="sky" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
+    <main>
+      <header>
+        <h1><span class="mark" lang="zh-Hans">译</span><span class="wordmark">HANZI</span></h1>
+        <span class="subtitle">EN <span>/</span> <span lang="zh-Hans">简体中文</span></span>
+        <nav aria-label="Utilities">
+          <button id="history" data-icon="history" aria-label="History" title="History"><span>History</span></button>
+          <button id="settings" data-icon="settings" aria-label="Settings" title="Settings"><span>Settings</span></button>
+        </nav>
+      </header>
+      <div role="tablist" aria-label="Translation mode">
+        <button id="text-tab" role="tab" data-icon="text" aria-controls="text-mode" aria-selected="true">Text</button>
+        <button id="image-tab" role="tab" data-icon="image" aria-controls="image-mode" aria-selected="false" tabindex="-1">Image</button>
+      </div>
+      <section id="text-mode" class="frame" role="tabpanel" aria-labelledby="text-tab"></section>
+      <section id="image-mode" class="frame" role="tabpanel" aria-labelledby="image-tab" hidden></section>
+    </main>
+    <dialog id="drawer" class="frame" aria-labelledby="drawer-title">
+      <div class="drawer-header">
+        <h2 id="drawer-title"></h2>
+        <button class="icon-btn" data-icon="close" title="Close" aria-label="Close" autofocus></button>
+      </div>
+      <div id="drawer-content"></div>
+    </dialog>
+    <div class="toast" role="status"></div>
+    <noscript>Enable JavaScript in desktop Chrome to use Hanzi.</noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

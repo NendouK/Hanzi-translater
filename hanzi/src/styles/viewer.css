@@ -1,0 +1,228 @@
+.image-viewer {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.image-card {
+  margin: 0;
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: var(--panel-inset);
+  box-shadow: 2px 3px var(--shadow);
+}
+
+.image-card figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border-inner);
+  box-shadow: inset 1px 1px var(--border-inner);
+  background: var(--panel);
+}
+
+.image-card .hud-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.image-card .hud-label svg {
+  color: var(--cyan);
+  width: 16px;
+  height: 16px;
+}
+
+.image-hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.image-card:has(.image-stage:is(:hover, :focus-visible)) .image-hint {
+  color: var(--cyan);
+}
+
+.image-well {
+  width: 100%;
+  max-height: 62vh;
+  background: #070d18;
+  position: relative;
+}
+
+@media (min-width: 850px) {
+  .image-viewer.is-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The trigger and its SVG must cover the image exactly, without any of the
+   padding, bevel or pressed transform of a standard HUD button. */
+.image-viewer .image-stage,
+#image-preview .image-stage {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 0;
+  height: 0;
+  /* Bound the old dimensions during the frame before ResizeObserver refits. */
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  transition: none;
+  user-select: none;
+  cursor: zoom-in;
+  letter-spacing: normal;
+  text-transform: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#image-preview .image-stage { cursor: default; }
+.image-stage:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
+
+.image-viewer .image-stage.is-cropping,
+#image-preview .image-stage.is-cropping {
+  cursor: crosshair;
+  touch-action: pinch-zoom;
+}
+
+.image-stage > img,
+.image-stage > svg.image-layers {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: auto;
+}
+
+.image-layers .translation-back {
+  fill: #081426;
+  fill-opacity: var(--backing);
+}
+
+.image-layers text {
+  font-weight: bold;
+  fill: #f1f8ff;
+  stroke: #081426;
+  stroke-width: 0.1em;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.image-layers .compact-label { fill: var(--cyan); }
+
+.image-layers rect:not(.translation-back) {
+  vector-effect: non-scaling-stroke;
+  fill: none;
+}
+
+.image-layers.show-boxes .region-outline {
+  stroke: var(--cyan);
+  stroke-width: 1.5px;
+  stroke-dasharray: 4 2;
+}
+
+.image-layers .is-selected .region-outline {
+  stroke: var(--warning);
+  stroke-width: 2px;
+  stroke-dasharray: none;
+}
+
+.image-layers .crop-shadow {
+  stroke: #061225;
+  stroke-width: 4px;
+}
+
+.image-layers .crop-rect {
+  stroke: var(--cyan);
+  stroke-width: 2px;
+}
+
+html:has(#image-preview[open]),
+body:has(#image-preview[open]) {
+  overflow: hidden;
+}
+
+#image-preview {
+  width: 96vw;
+  height: 96vh;
+  height: 96dvh;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text);
+  overflow: hidden;
+}
+
+#image-preview[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#image-preview::backdrop { background: rgb(3 9 21 / 96%); }
+
+.preview-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 0 3px 3px;
+  flex-wrap: wrap;
+}
+
+#preview-title {
+  color: var(--text);
+  margin: 0 auto 0 0;
+}
+
+.preview-well {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+}
+
+.preview-info:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--muted);
+  padding: 0 3px 3px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.preview-words {
+  user-select: text;
+  color: var(--text);
+  font: 16px/1.5 Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
+  max-height: 15vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 600px) {
+  .image-card figcaption { padding-inline: 8px; }
+  .preview-bar { gap: 6px; }
+  #preview-title { font-size: 12px; }
+  .preview-info:not([hidden]) { gap: 8px; }
+}

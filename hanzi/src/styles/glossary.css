@@ -1,0 +1,82 @@
+#glossary .glossary-state {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+#glossary:enabled[data-enabled=true] { border-color: var(--cyan); }
+#glossary:enabled[data-enabled=true] .glossary-state { color: var(--cyan); }
+
+#game-glossary {
+  width: min(610px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overscroll-behavior: contain;
+  --term-columns: minmax(0, .8fr) minmax(0, 1.2fr) 40px;
+}
+
+#game-glossary form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100dvh - 88px);
+}
+
+#game-glossary form > :not(#glossary-list) { flex-shrink: 0; }
+#game-glossary .toggle { align-self: flex-start; font-size: 15px; color: var(--text); }
+#game-glossary p { color: var(--muted); font-size: 14px; }
+#game-glossary #glossary-error { color: var(--error); }
+#glossary-error:empty { display: none; }
+
+.glossary-tools, .glossary-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#game-glossary input:not([type=checkbox]) {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: var(--panel-inset);
+  color: var(--text);
+  padding: 7px 10px;
+  font: 16px/1.35 var(--sans);
+  border-radius: 0;
+}
+
+#game-glossary input:focus-visible { outline-offset: 0; outline-color: var(--cyan); }
+#game-glossary input::placeholder { color: var(--muted); }
+#game-glossary input[aria-invalid=true] { outline: 2px solid var(--error); }
+#glossary-add { flex: none; }
+
+.glossary-columns, .glossary-row {
+  display: grid;
+  grid-template-columns: var(--term-columns);
+  gap: 10px;
+  align-items: center;
+}
+
+.glossary-columns { color: var(--cyan); }
+#glossary-list {
+  min-height: 84px;
+  max-height: 48dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 8px 6px 4px;
+  margin: -4px 0 0 -4px;
+}
+
+.glossary-row { padding-block: 4px; }
+.glossary-delete { color: var(--muted); }
+.glossary-delete:enabled:hover { color: var(--error); border-color: var(--error); }
+.glossary-actions { padding-top: 12px; border-top: 1px solid var(--border-inner); }
+.glossary-actions p { margin-right: auto; }
+
+@media (max-width: 600px) {
+  #game-glossary { --term-columns: minmax(0, .9fr) minmax(0, 1.1fr) 44px; }
+  #game-glossary form { gap: 8px; max-height: calc(100dvh - 64px); }
+  #game-glossary input:not([type=checkbox]) { min-height: 44px; padding-inline: 6px; }
+  .glossary-columns, .glossary-row, .glossary-tools { gap: 6px; }
+  .glossary-actions { flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  .glossary-actions p { width: 100%; }
+}
